@@ -1185,7 +1185,7 @@ function buildSentinelTaskSchemas_() {
         properties: {
           service: getTentaclesHttpService({propertyOrder: 1}),
           fileUrl: {
-            title: 'Tentacles File: gsutil URI',
+            title: 'Tentacles File: Cloud Storage URI',
             type: 'string',
             options: {
               grid_columns: 12,

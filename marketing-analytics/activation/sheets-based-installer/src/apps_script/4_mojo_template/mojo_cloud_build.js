@@ -14,7 +14,8 @@
 
 /**
  * Gets the Cloud Storage bucket and file name from the given configuration.
- * 1. If it is a gsutil path, then get bucket and file name from it directly;
+ * 1. If it is a Cloud Storage URI, then get bucket and file name from it
+ *    directly;
  * 2. If it starts with the default bucket, then get the file name after the
  *    bucket;
  * 3. Otherwise, use the default bucket as 'bucket' and the configuration item

@@ -190,9 +190,9 @@ function getServiceUrl(service) {
 }
 
 /**
-* Returns the gsutil Url of the given GCS file.
+* Returns the Cloud Storage URI of the given GCS file.
 * @param {!TentaclesFileOption} options
-* @return {string} The gsutil Url
+* @return {string} The Cloud Storage URI
 */
 function getFileUrl(options) {
   if (options.fileUrl) return options.fileUrl;

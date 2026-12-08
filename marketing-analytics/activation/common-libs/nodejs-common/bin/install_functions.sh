@@ -1115,7 +1115,7 @@ Bucket${usage} in location [${location}] ..."
       local errorCode
       errorCode=$(get_value_from_json_string "${bucketMetadata}" "error.code")
       if [[ ${errorCode}  == '404' ]]; then
-        gsutil mb -l "${location}" "gs://${bucket}/"
+        gcloud storage buckets create --location="${location}" "gs://${bucket}/"
         if [[ $? -gt 0 ]]; then
           printf '%s\n' "Failed to create the bucket [${bucket}]. Try again."
           continue
@@ -1231,7 +1231,7 @@ existing lifecycle rules): "
         lifecycle='{"rule":[{"action":{"type":"Delete"},"condition":{"age":'\
 "${days}}}]}"
       fi
-      gsutil lifecycle set /dev/stdin gs://${bucket} <<< ${lifecycle}
+      gcloud storage buckets update --lifecycle-file=/dev/stdin gs://${bucket} <<< ${lifecycle}
       return $?
     fi
   done
@@ -1794,10 +1794,10 @@ copy_to_gcs() {
   if [[ -d "${source}" ]]; then
     printf '%s\n' "  Synchronizing local folder [${source}] to target \
 [${target}]..."
-    gsutil -m rsync "${source}" "${target}/${source}"
+    gcloud storage rsync "${source}" "${target}/${source}"
   else
     printf '%s\n' "  Copying local file [${source}] to target [${target}]..."
-    gsutil cp "${source}" "${target}"
+    gcloud storage cp "${source}" "${target}"
   fi
 }
 

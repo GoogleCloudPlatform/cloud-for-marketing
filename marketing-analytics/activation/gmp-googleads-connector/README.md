@@ -298,7 +298,8 @@ Other optional patterns in filename:
   configuration.
 
 **Note: Previous square brackets as the file name marker (e.g. API[X]) is also
-supported, though it is not convenient to copy those files through gsutil.**
+supported, though it is not convenient to copy those files through gcloud
+storage.**
 
 ### 3.4. Content of data files
 

@@ -35,12 +35,12 @@ bash create_targets.sh YOUR_LB_IP_OR_DOMAIN_NAME NB_URLS OUTPUT_FILE
 
 ### Save targets URL to your bucket
 We now need to upload this file to a bucket accessible and make it public so it can easily be downloaded from our pods.
-For more details on file ACLs, refer to our [Google Cloud Storage ACL documentation](https://cloud.google.com/storage/docs/gsutil/commands/acl)
+For more details on file ACLs, refer to our [Google Cloud Storage ACL documentation](https://cloud.google.com/storage/docs/access-control/lists)
 
 ```
-gsutil mb gs://[YOUR_PREFIX]-load-testing
-gsutil cp targets.txt gs://[YOUR_PREFIX]-load-testing
-gsutil acl ch -u AllUsers:R gs://[YOUR_PREFIX]-gcs-load-testing/targets.txt
+gcloud storage buckets create gs://[YOUR_PREFIX]-load-testing
+gcloud storage cp targets.txt gs://[YOUR_PREFIX]-load-testing
+gcloud storage objects update --add-acl-grant=entity=allUsers,role=READER gs://[YOUR_PREFIX]-gcs-load-testing/targets.txt
 ```
 
 ## Load test

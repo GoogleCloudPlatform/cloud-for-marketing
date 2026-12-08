@@ -85,13 +85,13 @@ install_dependencies() {
 
 create_gcs_bucket() {
   if "${CREATE_BUCKET}"; then
-    BUCKET_EXISTS=$(gsutil ls gs://${GCS_BUCKET} > /dev/null 2>&1 && echo "true" || echo "false")
+    BUCKET_EXISTS=$(gcloud storage ls gs://${GCS_BUCKET} > /dev/null 2>&1 && echo "true" || echo "false")
 
     if "${BUCKET_EXISTS}"; then
       printf "\nWARN - Bucket ${GCS_BUCKET} already exists, ignoring option --create_bucket\n"
     else
       printf "\nINFO - Creating bucket ${GCS_BUCKET} in location ${GCS_LOCATION}...\n\n"
-      gsutil mb -l ${GCS_LOCATION} gs://${GCS_BUCKET}
+      gcloud storage buckets create --location=${GCS_LOCATION} gs://${GCS_BUCKET}
       printf "\nINFO - Bucket ${GCS_BUCKET} created successfully!\n"
     fi
   fi
@@ -120,7 +120,7 @@ install_dataflow_templates() {
     --setup_file ./setup.py \
     --experiments=use_beam_bq_sink
 
-  gsutil cp FoCVS-*_metadata gs://${GCS_BUCKET}/templates
+  gcloud storage cp FoCVS-*_metadata gs://${GCS_BUCKET}/templates
 
   deactivate
   printf "\nINFO - FoCVS Dataflow environment and templates created successfully!\n"

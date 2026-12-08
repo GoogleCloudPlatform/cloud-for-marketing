@@ -926,7 +926,7 @@ Note: The API configuration is still expected to be on Google Cloud. The API
 configuration needs to be updated to Firestore for any modification.
 EOF
   local source bucket folder target
-  # gsutil support wildcard name. Use '*' to replace '[' here.
+  # gcloud storage supports wildcard name. Use '*' to replace '[' here.
   source="$(printf '%s' "${1}" | sed -r 's/\[/\*/g' )"
   bucket=$(get_value_from_json_file "${CONFIG_FILE}" "GCS_BUCKET")
   folder=$(get_value_from_json_file "${CONFIG_FILE}" "OUTBOUND" | sed -r 's/\/$//')
